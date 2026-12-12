@@ -1,0 +1,15 @@
+[package]
+name = "fg-recon"
+description = "정찰: CT 로그 수동 서브도메인 수집, Guard 를 거친 생존 확인과 기본 정보"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fg-core.workspace = true
+fg-scope.workspace = true
+fg-guard.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+regex.workspace = true
+url.workspace = true

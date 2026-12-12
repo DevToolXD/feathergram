@@ -1,0 +1,17 @@
+[package]
+name = "fg-scope"
+description = "스코프 파싱, 정책 규칙 추출, 스코프 지문"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fg-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+url.workspace = true
+regex.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true

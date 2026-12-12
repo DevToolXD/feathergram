@@ -1,0 +1,13 @@
+[package]
+name = "fg-ledger"
+description = "발견 원장 (SQLite): 단서, 실행 기록, 실행 간 비교"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fg-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+rusqlite.workspace = true

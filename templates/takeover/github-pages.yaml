@@ -1,0 +1,17 @@
+id: takeover-github-pages
+info:
+  name: Possible subdomain takeover (GitHub Pages)
+  severity: high
+  description: The host returns the "GitHub Pages" unclaimed-resource fingerprint. Confirm manually that the host has a dangling CNAME to GitHub Pages before reporting. Feathergram never registers the resource.
+  remediation: Remove the DNS record pointing to GitHub Pages, or reclaim the resource on GitHub Pages.
+  classification:
+    cwe-id: CWE-350
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/"
+    matchers-condition: and
+    matchers:
+      - type: word
+        part: body
+        words: ["There isn't a GitHub Pages site here."]

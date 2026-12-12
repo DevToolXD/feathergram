@@ -1,0 +1,18 @@
+id: takeover-heroku
+info:
+  name: Possible subdomain takeover (Heroku)
+  severity: high
+  description: The host returns the "Heroku" unclaimed-resource fingerprint. Confirm manually that the host has a dangling CNAME to Heroku before reporting. Feathergram never registers the resource.
+  remediation: Remove the DNS record pointing to Heroku, or reclaim the resource on Heroku.
+  classification:
+    cwe-id: CWE-350
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/"
+    matchers-condition: and
+    matchers:
+      - type: word
+        part: body
+        condition: or
+        words: ["no-such-app.html", "herokucdn.com/error-pages/no-such-app"]

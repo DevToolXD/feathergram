@@ -1,0 +1,24 @@
+[package]
+name = "fg-guard"
+description = "안전 경계: 모든 대상 요청이 거쳐야 하는 Guard 와 GuardedClient, 제3자 출처용 PassiveClient"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fg-core.workspace = true
+fg-scope.workspace = true
+fg-consent.workspace = true
+fg-audit.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+url.workspace = true
+tokio.workspace = true
+reqwest.workspace = true
+
+[dev-dependencies]
+fg-consent = { workspace = true, features = ["test-util"] }
+chrono.workspace = true
+tempfile.workspace = true
+proptest.workspace = true

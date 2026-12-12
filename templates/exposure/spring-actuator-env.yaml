@@ -1,0 +1,20 @@
+id: exposed-spring-actuator-env
+info:
+  name: Spring Boot Actuator env endpoint is publicly accessible
+  severity: high
+  description: The Spring Boot Actuator `/actuator/env` endpoint is reachable without authentication and exposes configuration properties.
+  remediation: Disable or protect Actuator endpoints (`management.endpoints.web.exposure.include`) and require authentication.
+  classification:
+    cwe-id: CWE-215
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/actuator/env"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: word
+        part: body
+        words: ["\"activeProfiles\"", "\"propertySources\""]
+        condition: and
