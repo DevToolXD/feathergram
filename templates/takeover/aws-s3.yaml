@@ -1,0 +1,18 @@
+id: takeover-aws-s3
+info:
+  name: Possible subdomain takeover (Amazon S3)
+  severity: high
+  description: The host returns the "Amazon S3" unclaimed-resource fingerprint. Confirm manually that the host has a dangling CNAME to Amazon S3 before reporting. Feathergram never registers the resource.
+  remediation: Remove the DNS record pointing to Amazon S3, or reclaim the resource on Amazon S3.
+  classification:
+    cwe-id: CWE-350
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/"
+    matchers-condition: and
+    matchers:
+      - type: word
+        part: body
+        condition: and
+        words: ["<Code>NoSuchBucket</Code>", "The specified bucket does not exist"]

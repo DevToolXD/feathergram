@@ -1,0 +1,17 @@
+id: takeover-pantheon
+info:
+  name: Possible subdomain takeover (Pantheon)
+  severity: high
+  description: The host returns the "Pantheon" unclaimed-resource fingerprint. Confirm manually that the host has a dangling CNAME to Pantheon before reporting. Feathergram never registers the resource.
+  remediation: Remove the DNS record pointing to Pantheon, or reclaim the resource on Pantheon.
+  classification:
+    cwe-id: CWE-350
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/"
+    matchers-condition: and
+    matchers:
+      - type: word
+        part: body
+        words: ["The gods are wise, but do not know of the site which you seek."]

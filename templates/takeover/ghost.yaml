@@ -1,0 +1,17 @@
+id: takeover-ghost
+info:
+  name: Possible subdomain takeover (Ghost)
+  severity: high
+  description: The host returns the "Ghost" unclaimed-resource fingerprint. Confirm manually that the host has a dangling CNAME to Ghost before reporting. Feathergram never registers the resource.
+  remediation: Remove the DNS record pointing to Ghost, or reclaim the resource on Ghost.
+  classification:
+    cwe-id: CWE-350
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/"
+    matchers-condition: and
+    matchers:
+      - type: word
+        part: body
+        words: ["The thing you were looking for is no longer here, or never was"]

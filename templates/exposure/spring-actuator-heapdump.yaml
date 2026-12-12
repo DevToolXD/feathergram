@@ -1,0 +1,20 @@
+# HEAD 만 보낸다: 힙 덤프는 다른 사용자 데이터를 담을 수 있으므로 내려받지 않는다.
+id: exposed-spring-actuator-heapdump
+info:
+  name: Spring Boot Actuator heapdump endpoint appears publicly accessible
+  severity: high
+  description: A HEAD request to `/actuator/heapdump` returned a binary download. The dump was not downloaded because it can contain other users' data; confirm with the program before going further.
+  remediation: Disable or protect the heapdump Actuator endpoint and require authentication.
+  classification:
+    cwe-id: CWE-215
+http:
+  - method: HEAD
+    path:
+      - "{{BaseURL}}/actuator/heapdump"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: word
+        part: header
+        words: ["application/octet-stream"]

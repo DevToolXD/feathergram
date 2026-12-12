@@ -1,0 +1,19 @@
+[package]
+name = "fg-checks"
+description = "점검 엔진: Nuclei 템플릿 형식의 안전한 부분집합, 노출 파일, 서브도메인 탈취 지문"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fg-core.workspace = true
+fg-guard.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml.workspace = true
+thiserror.workspace = true
+regex.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true

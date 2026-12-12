@@ -1,0 +1,17 @@
+id: takeover-readme
+info:
+  name: Possible subdomain takeover (ReadMe.io)
+  severity: high
+  description: The host returns the "ReadMe.io" unclaimed-resource fingerprint. Confirm manually that the host has a dangling CNAME to ReadMe.io before reporting. Feathergram never registers the resource.
+  remediation: Remove the DNS record pointing to ReadMe.io, or reclaim the resource on ReadMe.io.
+  classification:
+    cwe-id: CWE-350
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/"
+    matchers-condition: and
+    matchers:
+      - type: word
+        part: body
+        words: ["Project doesnt exist... yet!"]

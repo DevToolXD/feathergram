@@ -1,0 +1,17 @@
+id: takeover-surge
+info:
+  name: Possible subdomain takeover (Surge.sh)
+  severity: high
+  description: The host returns the "Surge.sh" unclaimed-resource fingerprint. Confirm manually that the host has a dangling CNAME to Surge.sh before reporting. Feathergram never registers the resource.
+  remediation: Remove the DNS record pointing to Surge.sh, or reclaim the resource on Surge.sh.
+  classification:
+    cwe-id: CWE-350
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/"
+    matchers-condition: and
+    matchers:
+      - type: word
+        part: body
+        words: ["project not found"]

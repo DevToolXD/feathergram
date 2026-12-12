@@ -1,0 +1,24 @@
+id: exposed-dotenv
+info:
+  name: Exposed environment file (.env)
+  severity: high
+  description: The web server serves a `.env` file that appears to contain application configuration such as credentials or secret keys. Secret values are redacted in the stored evidence and were not used.
+  remediation: Remove the `.env` file from the web root, block dotfiles at the web server, and rotate every secret it contained.
+  classification:
+    cwe-id: CWE-200
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/.env"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: regex
+        part: body
+        regex: ["(?m)^(APP_KEY|APP_SECRET|DB_PASSWORD|DB_HOST|DATABASE_URL|SECRET_KEY|AWS_ACCESS_KEY_ID|MAIL_PASSWORD|REDIS_PASSWORD)\\s*="]
+      - type: word
+        part: body
+        words: ["<html", "<!doctype"]
+        case-insensitive: true
+        negative: true

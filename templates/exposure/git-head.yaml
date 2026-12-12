@@ -1,0 +1,19 @@
+id: exposed-git-head
+info:
+  name: Exposed Git HEAD file
+  severity: medium
+  description: The web server serves `.git/HEAD`, indicating an exposed Git repository.
+  remediation: Block access to `.git/` on the web server or remove the directory from the web root.
+  classification:
+    cwe-id: CWE-538
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/.git/HEAD"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: regex
+        part: body
+        regex: ["^ref: refs/[A-Za-z0-9._/-]+\\s*$"]

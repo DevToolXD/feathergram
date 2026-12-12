@@ -1,0 +1,33 @@
+[package]
+name = "fg-cli"
+description = "페더그램 명령줄 진입점"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "feathergram"
+path = "src/main.rs"
+
+[dependencies]
+fg-core.workspace = true
+fg-audit.workspace = true
+fg-scope.workspace = true
+fg-consent.workspace = true
+fg-guard.workspace = true
+fg-recon.workspace = true
+fg-checks.workspace = true
+fg-llm.workspace = true
+fg-ledger.workspace = true
+fg-report.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+tokio.workspace = true
+url.workspace = true
+rpassword = "7"
+
+[dev-dependencies]
+tempfile.workspace = true

@@ -1,0 +1,17 @@
+id: takeover-shopify
+info:
+  name: Possible subdomain takeover (Shopify)
+  severity: high
+  description: The host returns the "Shopify" unclaimed-resource fingerprint. Confirm manually that the host has a dangling CNAME to Shopify before reporting. Feathergram never registers the resource.
+  remediation: Remove the DNS record pointing to Shopify, or reclaim the resource on Shopify.
+  classification:
+    cwe-id: CWE-350
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/"
+    matchers-condition: and
+    matchers:
+      - type: word
+        part: body
+        words: ["Sorry, this shop is currently unavailable."]

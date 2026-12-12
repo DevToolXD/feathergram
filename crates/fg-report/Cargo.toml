@@ -1,0 +1,11 @@
+[package]
+name = "fg-report"
+description = "HackerOne 제출 초안 (영어 본문 + 한국어 메모), 품질 게이트, HTML 리포트"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fg-core.workspace = true
+fg-ledger.workspace = true
+fg-llm.workspace = true

@@ -1,0 +1,15 @@
+[package]
+name = "fg-audit"
+description = "해시 체인 감사 로그 (append-only JSONL)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+fg-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

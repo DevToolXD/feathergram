@@ -1,0 +1,25 @@
+id: exposed-git-config
+info:
+  name: Exposed Git repository configuration
+  severity: medium
+  description: The web server serves the `.git/config` file, which usually means the whole `.git` directory (source code and history) can be downloaded.
+  remediation: Block access to `.git/` on the web server or remove the directory from the web root.
+  classification:
+    cwe-id: CWE-538
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/.git/config"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: word
+        part: body
+        words: ["[core]", "repositoryformatversion"]
+        condition: and
+      - type: word
+        part: body
+        words: ["<html", "<!doctype"]
+        case-insensitive: true
+        negative: true

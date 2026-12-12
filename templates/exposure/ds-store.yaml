@@ -1,0 +1,19 @@
+id: exposed-ds-store
+info:
+  name: Exposed .DS_Store file
+  severity: low
+  description: The web server serves a macOS `.DS_Store` file, which can reveal file and directory names in the web root.
+  remediation: Remove `.DS_Store` files from the web root and block dotfiles at the web server.
+  classification:
+    cwe-id: CWE-538
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/.DS_Store"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: word
+        part: body
+        words: ["Bud1"]

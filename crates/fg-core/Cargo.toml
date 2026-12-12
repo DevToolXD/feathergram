@@ -1,0 +1,14 @@
+[package]
+name = "fg-core"
+description = "Feathergram 공통 타입"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+dirs.workspace = true
+sha2.workspace = true
+hex.workspace = true
